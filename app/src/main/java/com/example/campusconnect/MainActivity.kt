@@ -12,12 +12,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+import androidx.compose.ui.platform.LocalContext
+import java.text.NumberFormat
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 data class CampusResource(
     @StringRes val nameRes: Int,
     @StringRes val categoryRes: Int,
     @StringRes val hoursRes: Int,
-    val lastUpdatedDate: String
+    val lastUpdatedDate: LocalDate,
+    val reviewCount: Int,
+    val fee: Double
 )
 
 val sampleResources = listOf(
@@ -25,25 +33,33 @@ val sampleResources = listOf(
         nameRes = R.string.resource_intl_office_name,
         categoryRes = R.string.resource_intl_office_category,
         hoursRes = R.string.resource_intl_office_hours,
-        lastUpdatedDate = "03/08/2026"
+        lastUpdatedDate = LocalDate.of(2026,8,3),
+        reviewCount = 0,
+        fee = 0.0
     ),
     CampusResource(
         nameRes = R.string.resource_library_name,
         categoryRes = R.string.resource_library_category,
         hoursRes = R.string.resource_library_hours,
-        lastUpdatedDate = "03/08/2026"
+        lastUpdatedDate = LocalDate.of(2026,8,3),
+        reviewCount = 1,
+        fee = 0.10
     ),
     CampusResource(
         nameRes = R.string.resource_veterans_name,
         categoryRes = R.string.resource_veterans_category,
         hoursRes = R.string.resource_veterans_hours,
-        lastUpdatedDate = "03/08/2026"
+        lastUpdatedDate = LocalDate.of(2026,8,3),
+        reviewCount = 2,
+        fee = 0.0
     ),
     CampusResource(
         nameRes = R.string.resource_tutoring_name,
         categoryRes = R.string.resource_tutoring_category,
         hoursRes = R.string.resource_tutoring_hours,
-        lastUpdatedDate = "04/08/2026"
+        lastUpdatedDate = LocalDate.of(2026,8,4),
+        reviewCount = 10,
+        fee = 0.30
     )
 )
 
@@ -78,13 +94,27 @@ fun CampusConnectScreen() {
 
 @Composable
 fun ResourceCard(resource: CampusResource) {
+    val context = LocalContext.current
+    val locale = Locale.getDefault()
+
+    val dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(locale)
+    val currencyFormatter = NumberFormat.getInstance(locale)
+
+    val reviewText = context.resources.getQuantityString(
+        R.plurals.review_count, resource.reviewCount, resource.reviewCount
+    )
+
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(stringResource(resource.nameRes), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(resource.categoryRes), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.hours_label, stringResource(resource.hoursRes)))
+            Text(reviewText)
+            if (resource.fee > 0.0) {
+                Text(stringResource(R.string.fee_label, currencyFormatter.format(resource.fee)))
+            }
             Text(
-                stringResource(R.string.last_updated_label, resource.lastUpdatedDate),
+                stringResource(R.string.last_updated_label, resource.lastUpdatedDate.format(dateFormatter)),
                 style = MaterialTheme.typography.bodySmall
             )
         }

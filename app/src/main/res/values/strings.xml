@@ -21,4 +21,11 @@
 
     <string name="last_updated_label">Last updated: %1$s</string>
     <string name="hours_label">Hours: %1$s</string>
+
+    <plurals name="review_count">
+        <item quantity="one">%d review</item>
+        <item quantity="other">%d reviews</item>
+    </plurals>
+
+    <string name="fee_label">Fee: %1$s</string>
 </resources>

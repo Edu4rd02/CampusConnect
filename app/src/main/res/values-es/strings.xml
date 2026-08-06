@@ -21,4 +21,12 @@
 
     <string name="last_updated_label">Última actualización: %1$s</string>
     <string name="hours_label">Horario: %1$s</string>
+
+    <plurals name="review_count">
+        <item quantity="one">%d reseña</item>
+        <item quantity="other">%d reseñas</item>
+        <item quantity="many">%d reseñas</item>
+    </plurals>
+
+    <string name="fee_label">Tarifa: %1$s</string>
 </resources>
