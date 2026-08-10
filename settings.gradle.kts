@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Campus Connect"
+rootProject.name = "CampusConnect"
 include(":app")
  

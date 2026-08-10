@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun CampusConnectScreen() {
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp)) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
 
         Text(stringResource(R.string.app_subtitle), style = MaterialTheme.typography.bodyMedium)
@@ -105,7 +105,7 @@ fun ResourceCard(resource: CampusResource) {
     )
 
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(start = 12.dp, end = 12.dp)) {
             Text(stringResource(resource.nameRes), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(resource.categoryRes), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.hours_label, stringResource(resource.hoursRes)))
