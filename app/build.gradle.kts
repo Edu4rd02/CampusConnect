@@ -29,6 +29,9 @@ android {
                 "proguard-rules.pro"
             )
         }
+        getByName("debug"){
+            isPseudoLocalesEnabled = true
+        }
     }
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
